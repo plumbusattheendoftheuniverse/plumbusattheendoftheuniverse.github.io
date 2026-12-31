@@ -17,9 +17,7 @@
       max-width: 1320px;
       margin: 0 auto;
     }
-
-    /* Riga superiore: Player + Tracklist */
-    .top-row {
+    .layout {
       display: flex;
       gap: 24px;
       align-items: flex-start;
@@ -31,8 +29,6 @@
     .side-col {
       flex: 0 0 380px;
       width: 380px;
-      display: flex;
-      flex-direction: column;
     }
     .player-wrap {
       position: relative;
@@ -83,6 +79,7 @@
     }
     .sidebar {
       border-top: 1px solid #262626;
+      max-height: 70vh;
       display: flex;
       flex-direction: column;
     }
@@ -95,6 +92,7 @@
       color: #888888;
     }
     .playlist-items {
+      overflow-y: auto;
       list-style: none;
     }
     .playlist-item {
@@ -113,14 +111,12 @@
       background: #ededed;
       color: #0a0a0a;
     }
-
-    /* Riga inferiore: Copertina (sinistra) + Testo (destra) */
-    .bottom-row {
+    .bottom {
       display: flex;
       gap: 28px;
       align-items: flex-start;
       margin-top: 32px;
-      padding-top: 28px;
+      padding-top: 24px;
       border-top: 1px solid #262626;
     }
     .cover-wrap {
@@ -137,4 +133,69 @@
       object-fit: cover;
     }
     .notes {
-      flex: 1
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .notes p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #b8b8b8;
+    }
+    @media (max-width: 850px) {
+      .layout { flex-direction: column; }
+      .side-col { flex: none; width: 100%; }
+      .main-col { width: 100%; }
+      .sidebar { max-height: none; }
+      .bottom { flex-direction: column; }
+      .cover-wrap { flex: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="layout">
+      <main class="main-col">
+        <div class="player-wrap">
+          <iframe
+            id="ytFrame"
+            src="https://www.youtube.com/embed/ETn9_d3kn8k?si=F5-01ZYJkiDItZ4b&rel=0"
+            title="YouTube video player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="controls">
+          <button id="prevBtn" type="button">Prev</button>
+          <div class="now-playing" id="nowPlaying">01 — Sorvolare l'abisso con delle splendide fragili ali</div>
+          <button id="nextBtn" type="button">Next</button>
+        </div>
+      </main>
+
+      <div class="side-col">
+        <aside class="sidebar">
+          <div class="sidebar-header">Tracklist (<span id="count">9</span>)</div>
+          <ul class="playlist-items" id="playlistList"></ul>
+        </aside>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="cover-wrap">
+        <img src="copertina%20un%20danno%20buono.png" alt="Copertina Un danno buono" />
+      </div>
+      <section class="notes">
+        <p>Un Danno Buono è il mio primo album e ho cercato di metterci dentro gli ultimi anni della mia vita. Per me la musica è qualcosa di inspiegabile, ma fondamentale. Ogni volta che provo a dargli una forma scritta mi inceppo, ma ci provo: per me un danno buono rappresenta emozioni intense, rappresenta i giorni belli, i giorni brutti, rappresenta confusione e voglia di tirare fuori le cose dalla mia testa. Il danno buono del titolo è qualcosa che io per primo ancora non capisco. Quando ci sentiamo dire che la sofferenza è necessaria per crescere, che il dolore è parte integrante della vita, e che addirittura non esiste arte senza di essi, un po' ci credo, un po' no. Alcuni danni sono soltanto danni. Poi, certo, possiamo tirarne fuori qualcosa, è nella nostra natura. Ma il danno buono forse è poco più di una storia che raccontiamo a noi stessi, e in fondo va anche bene così. Certo è che senza questo danno forse questo album non esisterebbe, o sarebbe completamente diverso. Quindi, eccolo qua.</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const VIDEO_ID = "ETn9_d3kn8k";
+    const TRACKS = [
+      { title: "Sorvolare l'abisso con delle splendide fragili ali", seconds: 0, label: "0:00" },
+      { title: "Un Milione di Fili Invisibili", seconds: 4 * 60 + 47, label: "04:47" },
+      { title: "Corpi", seconds: 11 * 60 + 37, label: "11:37" },
+      { title: "Nella vastità", seconds: 16 * 60 + 21, label: "16:21" },
+      { title: "The Barrier of Loneliness", seconds: 19 * 60 + 53, label: "19:53" },
+      { title: "Per non perdersi nel blu", seconds: 26 * 60 + 31
