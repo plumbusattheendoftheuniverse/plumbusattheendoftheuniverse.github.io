@@ -112,4 +112,133 @@
     .bottom {
       display: flex;
       gap: 28px;
-      align-items: flex-
+      align-items: flex-start;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid #262626;
+    }
+    .cover-wrap {
+      flex: 0 0 340px;
+      width: 340px;
+      border: 1px solid #262626;
+      background: #111111;
+    }
+    .cover-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+    .notes {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .notes p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #b8b8b8;
+    }
+    @media (max-width: 850px) {
+      .layout { flex-direction: column; }
+      .side-col { flex: none; width: 100%; }
+      .main-col { width: 100%; }
+      .bottom { flex-direction: column; }
+      .cover-wrap { flex: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="layout">
+      <main class="main-col">
+        <div class="player-wrap">
+          <iframe
+            id="ytFrame"
+            src="https://www.youtube.com/embed/ETn9_d3kn8k?si=F5-01ZYJkiDItZ4b&rel=0"
+            title="YouTube video player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="controls">
+          <button id="prevBtn" type="button">Prev</button>
+          <div class="now-playing" id="nowPlaying">01 — Sorvolare l'abisso con delle splendide fragili ali</div>
+          <button id="nextBtn" type="button">Next</button>
+        </div>
+      </main>
+
+      <div class="side-col">
+        <aside class="sidebar">
+          <div class="sidebar-header">Tracklist (9)</div>
+          <ul class="playlist-items" id="playlistList">
+            <li class="playlist-item active" data-index="0"><span>01 Sorvolare l'abisso con delle splendide fragili ali</span><span>0:00</span></li>
+            <li class="playlist-item" data-index="1"><span>02 Un Milione di Fili Invisibili</span><span>04:47</span></li>
+            <li class="playlist-item" data-index="2"><span>03 Corpi</span><span>11:37</span></li>
+            <li class="playlist-item" data-index="3"><span>04 Nella vastità</span><span>16:21</span></li>
+            <li class="playlist-item" data-index="4"><span>05 The Barrier of Loneliness</span><span>19:53</span></li>
+            <li class="playlist-item" data-index="5"><span>06 Per non perdersi nel blu</span><span>26:31</span></li>
+            <li class="playlist-item" data-index="6"><span>07 Ti ho vista piangere</span><span>32:08</span></li>
+            <li class="playlist-item" data-index="7"><span>08 Our bodies, our souls</span><span>35:57</span></li>
+            <li class="playlist-item" data-index="8"><span>09 Serendipità (la terra sorge sulla luna)</span><span>41:11</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="cover-wrap">
+        <img src="copertina%20un%20danno%20buono.png" alt="Copertina Un danno buono" />
+      </div>
+      <section class="notes">
+        <p>Un Danno Buono è il mio primo album e ho cercato di metterci dentro gli ultimi anni della mia vita. Per me la musica è qualcosa di inspiegabile, ma fondamentale. Ogni volta che provo a dargli una forma scritta mi inceppo, ma ci provo: per me un danno buono rappresenta emozioni intense, rappresenta i giorni belli, i giorni brutti, rappresenta confusione e voglia di tirare fuori le cose dalla mia testa. Il danno buono del titolo è qualcosa che io per primo ancora non capisco. Quando ci sentiamo dire che la sofferenza è necessaria per crescere, che il dolore è parte integrante della vita, e che addirittura non esiste arte senza di essi, un po' ci credo, un po' no. Alcuni danni sono soltanto danni. Poi, certo, possiamo tirarne fuori qualcosa, è nella nostra natura. Ma il danno buono forse è poco più di una storia che raccontiamo a noi stessi, e in fondo va anche bene così. Certo è che senza questo danno forse questo album non esisterebbe, o sarebbe completamente diverso. Quindi, eccolo qua.</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const VIDEO_ID = "ETn9_d3kn8k";
+    const TRACKS = [
+      { title: "Sorvolare l'abisso con delle splendide fragili ali", seconds: 0 },
+      { title: "Un Milione di Fili Invisibili", seconds: 4 * 60 + 47 },
+      { title: "Corpi", seconds: 11 * 60 + 37 },
+      { title: "Nella vastità", seconds: 16 * 60 + 21 },
+      { title: "The Barrier of Loneliness", seconds: 19 * 60 + 53 },
+      { title: "Per non perdersi nel blu", seconds: 26 * 60 + 31 },
+      { title: "Ti ho vista piangere", seconds: 32 * 60 + 8 },
+      { title: "Our bodies, our souls", seconds: 35 * 60 + 57 },
+      { title: "Serendipità (la terra sorge sulla luna)", seconds: 41 * 60 + 11 }
+    ];
+
+    const iframe = document.getElementById("ytFrame");
+    const items = Array.from(document.querySelectorAll(".playlist-item"));
+    const nowPlayingEl = document.getElementById("nowPlaying");
+    let currentIndex = 0;
+
+    function playTrack(idx, autoplay) {
+      if (idx < 0 || idx >= TRACKS.length) return;
+      currentIndex = idx;
+      items.forEach((el, i) => el.classList.toggle("active", i === idx));
+      const track = TRACKS[idx];
+      nowPlayingEl.textContent = `${String(idx + 1).padStart(2, "0")} — ${track.title}`;
+      const params = new URLSearchParams({
+        start: String(track.seconds),
+        autoplay: autoplay ? "1" : "0",
+        rel: "0"
+      });
+      iframe.src = `https://www.youtube.com/embed/${VIDEO_ID}?${params.toString()}`;
+    }
+
+    items.forEach((el) => {
+      el.addEventListener("click", () => {
+        const idx = Number(el.dataset.index);
+        playTrack(idx, true);
+      });
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => playTrack(Math.max(0, currentIndex - 1), true));
+    document.getElementById("nextBtn").addEventListener("click", () => playTrack(Math.min(TRACKS.length - 1, currentIndex + 1), true));
+  </script>
+</body>
+</html>
