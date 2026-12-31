@@ -155,7 +155,7 @@
         <div class="player-wrap">
           <iframe
             id="ytFrame"
-            src="https://www.youtube.com/embed/ETn9_d3kn8k?si=F5-01ZYJkiDItZ4b&rel=0"
+            src="https://www.youtube.com/embed/ETn9_d3kn8k?enablejsapi=1&rel=0"
             title="YouTube video player"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin"
@@ -216,29 +216,50 @@
     const nowPlayingEl = document.getElementById("nowPlaying");
     let currentIndex = 0;
 
+    // Controlla se siamo su http/https (permette salto istantaneo via postMessage)
+    const isHttp = window.location.protocol.startsWith("http");
+
+    function sendYTCommand(func, args = []) {
+      iframe.contentWindow.postMessage(
+        JSON.stringify({ event: "command", func: func, args: args }),
+        "*"
+      );
+    }
+
     function playTrack(idx, autoplay) {
       if (idx < 0 || idx >= TRACKS.length) return;
       currentIndex = idx;
       items.forEach((el, i) => el.classList.toggle("active", i === idx));
       const track = TRACKS[idx];
       nowPlayingEl.textContent = `${String(idx + 1).padStart(2, "0")} — ${track.title}`;
-      const params = new URLSearchParams({
-        start: String(track.seconds),
-        autoplay: autoplay ? "1" : "0",
-        rel: "0"
-      });
-      iframe.src = `https://www.youtube.com/embed/${VIDEO_ID}?${params.toString()}`;
+
+      if (isHttp && iframe.contentWindow) {
+        // Salto istantaneo senza ricaricare l'iframe (zero schermata nera)
+        sendYTCommand("seekTo", [track.seconds, true]);
+        if (autoplay) sendYTCommand("playVideo");
+      } else {
+        // Fallback se aperto in locale con file://
+        const params = new URLSearchParams({
+          start: String(track.seconds),
+          autoplay: autoplay ? "1" : "0",
+          rel: "0"
+        });
+        iframe.src = `https://www.youtube.com/embed/${VIDEO_ID}?${params.toString()}`;
+      }
     }
 
     items.forEach((el) => {
       el.addEventListener("click", () => {
-        const idx = Number(el.dataset.index);
-        playTrack(idx, true);
+        playTrack(Number(el.dataset.index), true);
       });
     });
 
-    document.getElementById("prevBtn").addEventListener("click", () => playTrack(Math.max(0, currentIndex - 1), true));
-    document.getElementById("nextBtn").addEventListener("click", () => playTrack(Math.min(TRACKS.length - 1, currentIndex + 1), true));
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      playTrack(Math.max(0, currentIndex - 1), true);
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      playTrack(Math.min(TRACKS.length - 1, currentIndex + 1), true);
+    });
   </script>
 </body>
 </html>
