@@ -1,147 +1,193 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Titolo dell’album · Ascolto privato</title>
-<style>
-:root{--bg:#14110f;--panel:#1d1815;--line:rgba(255,235,210,.14);--tx:#f1e8dd;--mu:#a99d90;--ac:#e0a24a}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#2a211a 0,transparent 60%),var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:36px 20px 56px}
-header{margin-bottom:28px}
-.eyebrow{margin:0 0 6px;color:var(--ac);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase}
-h1{margin:0;font:600 clamp(2rem,5vw,3.4rem)/1.1 "Iowan Old Style",Georgia,serif}
-.artist{margin:8px 0 0;color:var(--mu);font-size:1.05rem}
-.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:start}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.viewer{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
-.viewer img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:8px;background:#0d0b0a;cursor:zoom-in}
-.ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
-.ctrl span{color:var(--mu);font-size:.9rem;text-align:center}
-button{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 16px;cursor:pointer}
-button:hover{border-color:var(--ac)}
-button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.hint{margin:8px 0 0;color:var(--mu);font-size:.82rem;text-align:center}
-.player{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-h2{margin:30px 0 10px;font:600 1.15rem "Iowan Old Style",Georgia,serif;color:var(--ac)}
-ol{margin:0;padding:0;list-style:none;counter-reset:t}
-li{counter-increment:t;display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
-li::before{content:counter(t,decimal-leading-zero);color:var(--mu);font-variant-numeric:tabular-nums}
-li span:first-of-type{flex:1}
-li span:last-child{color:var(--mu);font-variant-numeric:tabular-nums}
-p{margin:0 0 10px}
-dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 18px}
-dt{color:var(--mu)}dd{margin:0}
-footer{margin-top:44px;color:var(--mu);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
-dialog{max-width:min(92vw,900px);max-height:92vh;padding:0;border:0;background:transparent}
-dialog::backdrop{background:rgba(0,0,0,.85)}
-dialog img{display:block;max-width:100%;max-height:86vh;margin:0 auto;border-radius:8px}
-dialog button{display:block;margin:10px auto 0}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Playlist Player</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f0f0f;
+      color: #f1f1f1;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+      width: 100%;
+      max-width: 1200px;
+      align-items: start;
+    }
+    .player-wrap {
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    #player {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      gap: 10px;
+    }
+    .controls button {
+      background: #272727;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .controls button:hover { background: #3f3f3f; }
+    .now-playing {
+      font-size: 14px;
+      color: #aaa;
+      text-align: center;
+      flex: 1;
+    }
+    .sidebar {
+      background: #1a1a1a;
+      border: 1px solid #303030;
+      border-radius: 12px;
+      overflow: hidden;
+      max-height: 75vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid #303030;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .playlist-items {
+      overflow-y: auto;
+      list-style: none;
+    }
+    .playlist-item {
+      padding: 12px 16px;
+      border-bottom: 1px solid #262626;
+      cursor: pointer;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-size: 14px;
+      transition: background 0.15s;
+    }
+    .playlist-item:hover { background: #272727; }
+    .playlist-item.active {
+      background: #2f2f2f;
+      border-left: 4px solid #ff0033;
+      padding-left: 12px;
+      font-weight: 600;
+    }
+    .index { color: #aaa; min-width: 24px; }
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { max-height: 400px; }
+    }
+  </style>
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <p class="eyebrow">Ascolto privato</p>
-    <h1>Titolo dell’album</h1>
-    <p class="artist">Nome dell’artista · 2026</p>
-  </header>
-
-  <div class="grid">
-    <section aria-label="Artwork e booklet">
-      <figure class="viewer">
-        <img id="page" alt="">
-        <div class="ctrl">
-          <button id="prev" aria-label="Pagina precedente">‹ Indietro</button>
-          <span id="count"></span>
-          <button id="next" aria-label="Pagina successiva">Avanti ›</button>
-        </div>
-      </figure>
-      <p class="hint">Sfoglia il booklet · tocca l’immagine per ingrandire</p>
-    </section>
-
-    <section aria-label="Ascolto">
-      <div class="player">
-        <iframe src="https://www.youtube.com/embed/videoseries?si=q6jAwr7hEPHd5MoE&amp;list=PLdxPI2WQa8C5Thzbj3BZX8IVjKDFEBU_f" title="Player YouTube dell’album" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <div class="layout">
+    <div>
+      <div class="player-wrap">
+        <div id="player"></div>
       </div>
+      <div class="controls">
+        <button id="prevBtn">← Precedente</button>
+        <div class="now-playing" id="nowPlaying">Caricamento playlist...</div>
+        <button id="nextBtn">Successivo →</button>
+      </div>
+    </div>
 
-      <h2>Tracklist</h2>
-      <ol id="tracks"></ol>
-
-      <h2>Note</h2>
-      <p>Scrivi qui due righe sull’album: com’è nato, che cosa racconta, a chi lo stai facendo ascoltare.</p>
-
-      <h2>Crediti</h2>
-      <dl>
-        <dt>Musiche</dt><dd>Nome Cognome</dd>
-        <dt>Registrazione</dt><dd>Studio / luogo</dd>
-        <dt>Mix e master</dt><dd>Nome Cognome</dd>
-        <dt>Artwork</dt><dd>Nome Cognome</dd>
-      </dl>
-    </section>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        Video nella playlist (<span id="count">0</span>)
+      </div>
+      <ul class="playlist-items" id="playlistList"></ul>
+    </aside>
   </div>
 
-  <footer>Questa pagina è riservata a chi ha ricevuto il link: per favore non condividerla. © 2026 Nome dell’artista</footer>
-</main>
+  <script>
+    const PLAYLIST_ID = "PLdxPI2WQa8C5Thzbj3BZX8IVjKDFEBU_f";
+    let player;
+    let videoIds = [];
 
-<dialog id="zoom"><img id="zimg" alt=""><button id="zclose">Chiudi</button></dialog>
+    // Carica la YouTube IFrame Player API
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
 
-<script>
-// ====== DA MODIFICARE ======
-const PAGINE = [
-  { src: 'artwork/copertina.jpg',   titolo: 'Copertina' },
-  { src: 'artwork/booklet-01.jpg',  titolo: 'Booklet · pagina 1' },
-  { src: 'artwork/booklet-02.jpg',  titolo: 'Booklet · pagina 2' },
-  { src: 'artwork/booklet-03.jpg',  titolo: 'Booklet · pagina 3' },
-  { src: 'artwork/retro.jpg',       titolo: 'Retro' }
-];
-const TRACCE = [
-  ['Titolo brano 1', '3:42'], ['Titolo brano 2', '4:05'], ['Titolo brano 3', '2:58'],
-  ['Titolo brano 4', '5:11'], ['Titolo brano 5', '3:30'], ['Titolo brano 6', '4:47']
-];
-// ===========================
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player("player", {
+        width: "100%",
+        height: "100%",
+        playerVars: {
+          listType: "playlist",
+          list: PLAYLIST_ID,
+          rel: 0
+        },
+        events: {
+          onReady: updatePlaylistUI,
+          onStateChange: updatePlaylistUI
+        }
+      });
+    }
 
-const $ = s => document.querySelector(s);
-const img = $('#page');
-let i = 0;
+    function updatePlaylistUI() {
+      if (!player || typeof player.getPlaylist !== "function") return;
+      const list = player.getPlaylist();
+      const currentIndex = player.getPlaylistIndex();
 
-function placeholder(t){
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><rect width='600' height='600' fill='#26201b'/><text x='300' y='295' fill='#a99d90' font-family='Georgia,serif' font-size='28' text-anchor='middle'>${t}</text><text x='300' y='335' fill='#6d6359' font-family='sans-serif' font-size='18' text-anchor='middle'>(inserisci qui l’immagine)</text></svg>`;
-  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-}
-function show(n){
-  i = (n + PAGINE.length) % PAGINE.length;
-  const p = PAGINE[i];
-  img.alt = p.titolo;
-  img.onerror = () => { img.onerror = null; img.src = placeholder(p.titolo); };
-  img.src = p.src;
-  $('#count').textContent = p.titolo + ' · ' + (i + 1) + ' / ' + PAGINE.length;
-}
-$('#prev').onclick = () => show(i - 1);
-$('#next').onclick = () => show(i + 1);
-document.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft') show(i - 1);
-  if (e.key === 'ArrowRight') show(i + 1);
-});
-let x0 = null;
-img.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
-img.addEventListener('touchend', e => {
-  if (x0 === null) return;
-  const dx = e.changedTouches[0].clientX - x0;
-  if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
-  x0 = null;
-});
+      if (list && list.length && list.length !== videoIds.length) {
+        videoIds = list;
+        document.getElementById("count").textContent = videoIds.length;
+        renderList();
+      }
 
-const dlg = $('#zoom');
-img.onclick = () => { $('#zimg').src = img.src; $('#zimg').alt = img.alt; dlg.showModal(); };
-$('#zclose').onclick = () => dlg.close();
-dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      const items = document.querySelectorAll(".playlist-item");
+      items.forEach((el, i) => el.classList.toggle("active", i === currentIndex));
 
-$('#tracks').innerHTML = TRACCE.map(([t, d]) => `<li><span>${t}</span><span>${d}</span></li>`).join('');
-show(0);
-</script>
+      const data = player.getVideoData ? player.getVideoData() : null;
+      const title = data && data.title ? data.title : `Video ${currentIndex + 1}`;
+      if (currentIndex >= 0) {
+        document.getElementById("nowPlaying").textContent = `${currentIndex + 1}/${videoIds.length} — ${title}`;
+      }
+    }
+
+    function renderList() {
+      const container = document.getElementById("playlistList");
+      container.innerHTML = "";
+      videoIds.forEach((id, idx) => {
+        const li = document.createElement("li");
+        li.className = "playlist-item";
+        li.innerHTML = `<span class="index">${idx + 1}</span><span>Video ${idx + 1} (${id})</span>`;
+        li.addEventListener("click", () => player.playVideoAt(idx));
+        container.appendChild(li);
+      });
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (player) player.previousVideo();
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (player) player.nextVideo();
+    });
+  </script>
 </body>
 </html>
