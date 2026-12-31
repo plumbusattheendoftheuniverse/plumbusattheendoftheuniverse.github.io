@@ -143,6 +143,19 @@
       opacity: 0.7;
     }
 
+    .notes {
+      max-width: 1320px;
+      margin: 36px auto 24px;
+      padding-top: 24px;
+      border-top: 1px solid #262626;
+    }
+    .notes p {
+      max-width: 72ch;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #b8b8b8;
+    }
+
     @media (max-width: 850px) {
       body { padding: 12px; }
       .layout {
@@ -156,6 +169,13 @@
       }
       .sidebar {
         max-height: none;
+      }
+      .notes {
+        margin: 28px auto 16px;
+        padding-top: 20px;
+      }
+      .notes p {
+        font-size: 14px;
       }
     }
   </style>
@@ -184,6 +204,10 @@
       <ul class="playlist-items" id="playlistList"></ul>
     </aside>
   </div>
+
+  <section class="notes">
+    <p>Un Danno Buono è il mio primo album e ho cercato di metterci dentro gli ultimi anni della mia vita. Per me la musica è qualcosa di inspiegabile, ma fondamentale. Ogni volta che provo a dargli una forma scritta mi inceppo, ma ci provo: per me un danno buono rappresenta emozioni intense, rappresenta i giorni belli, i giorni brutti, rappresenta confusione e voglia di tirare fuori le cose dalla mia testa. Il danno buono del titolo è qualcosa che io per primo ancora non capisco. Quando ci sentiamo dire che la sofferenza è necessaria per crescere, che il dolore è parte integrante della vita, e che addirittura non esiste arte senza di essi, un po' ci credo, un po' no. Alcuni danni sono soltanto danni. Poi, certo, possiamo tirarne fuori qualcosa, è nella nostra natura. Ma il danno buono forse è poco più di una storia che raccontiamo a noi stessi, e in fondo va anche bene così. Certo è che senza questo danno forse questo album non esisterebbe, o sarebbe completamente diverso. Quindi, eccolo qua.</p>
+  </section>
 
   <script>
     const PLAYLIST_ID = "PLdxPI2WQa8C5Thzbj3BZX8IVjKDFEBU_f";
