@@ -4,14 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Un danno buono</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #0a0a0a;
       color: #ededed;
       padding: 16px;
-      line-height: 1.4;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
     .page {
       max-width: 1320px;
@@ -59,9 +63,10 @@
       border: 1px solid #333333;
       padding: 6px 14px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 11px;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       font-family: inherit;
     }
     .controls button:hover {
@@ -70,12 +75,14 @@
     }
     .now-playing {
       font-size: 13px;
-      color: #999999;
+      font-weight: 400;
+      color: #a0a0a0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       flex: 1;
       text-align: center;
+      letter-spacing: -0.01em;
     }
     .sidebar {
       border-top: 1px solid #262626;
@@ -86,28 +93,34 @@
       padding: 10px 0;
       border-bottom: 1px solid #262626;
       font-size: 11px;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #888888;
+      letter-spacing: 0.1em;
+      color: #777777;
     }
     .playlist-items {
       list-style: none;
     }
     .playlist-item {
-      padding: 10px 6px;
+      padding: 11px 8px;
       border-bottom: 1px solid #1a1a1a;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
       gap: 12px;
-      font-size: 13px;
-      color: #a0a0a0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      color: #a8a8a8;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      transition: background 0.15s ease, color 0.15s ease;
     }
     .playlist-item:hover,
     .playlist-item.active {
       background: #ededed;
       color: #0a0a0a;
+      font-weight: 500;
     }
     .bottom {
       display: flex;
@@ -135,9 +148,11 @@
       min-width: 0;
     }
     .notes p {
-      font-size: 15px;
-      line-height: 1.7;
-      color: #b8b8b8;
+      font-size: 15.5px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #c2c2c2;
+      letter-spacing: -0.005em;
     }
     @media (max-width: 850px) {
       .layout { flex-direction: column; }
@@ -181,85 +196,4 @@
             <li class="playlist-item" data-index="5"><span>06 Per non perdersi nel blu</span><span>26:31</span></li>
             <li class="playlist-item" data-index="6"><span>07 Ti ho vista piangere</span><span>32:08</span></li>
             <li class="playlist-item" data-index="7"><span>08 Our bodies, our souls</span><span>35:57</span></li>
-            <li class="playlist-item" data-index="8"><span>09 Serendipità (la terra sorge sulla luna)</span><span>41:11</span></li>
-          </ul>
-        </aside>
-      </div>
-    </div>
-
-    <div class="bottom">
-      <div class="cover-wrap">
-        <img src="copertina%20un%20danno%20buono.png" alt="Copertina Un danno buono" />
-      </div>
-      <section class="notes">
-        <p>Un Danno Buono è il mio primo album e ho cercato di metterci dentro gli ultimi anni della mia vita. Per me la musica è qualcosa di inspiegabile, ma fondamentale. Ogni volta che provo a dargli una forma scritta mi inceppo, ma ci provo: per me un danno buono rappresenta emozioni intense, rappresenta i giorni belli, i giorni brutti, rappresenta confusione e voglia di tirare fuori le cose dalla mia testa. Il danno buono del titolo è qualcosa che io per primo ancora non capisco. Quando ci sentiamo dire che la sofferenza è necessaria per crescere, che il dolore è parte integrante della vita, e che addirittura non esiste arte senza di essi, un po' ci credo, un po' no. Alcuni danni sono soltanto danni. Poi, certo, possiamo tirarne fuori qualcosa, è nella nostra natura. Ma il danno buono forse è poco più di una storia che raccontiamo a noi stessi, e in fondo va anche bene così. Certo è che senza questo danno forse questo album non esisterebbe, o sarebbe completamente diverso. Quindi, eccolo qua.</p>
-      </section>
-    </div>
-  </div>
-
-  <script>
-    const VIDEO_ID = "ETn9_d3kn8k";
-    const TRACKS = [
-      { title: "Sorvolare l'abisso con delle splendide fragili ali", seconds: 0 },
-      { title: "Un Milione di Fili Invisibili", seconds: 4 * 60 + 47 },
-      { title: "Corpi", seconds: 11 * 60 + 37 },
-      { title: "Nella vastità", seconds: 16 * 60 + 21 },
-      { title: "The Barrier of Loneliness", seconds: 19 * 60 + 53 },
-      { title: "Per non perdersi nel blu", seconds: 26 * 60 + 31 },
-      { title: "Ti ho vista piangere", seconds: 32 * 60 + 8 },
-      { title: "Our bodies, our souls", seconds: 35 * 60 + 57 },
-      { title: "Serendipità (la terra sorge sulla luna)", seconds: 41 * 60 + 11 }
-    ];
-
-    const iframe = document.getElementById("ytFrame");
-    const items = Array.from(document.querySelectorAll(".playlist-item"));
-    const nowPlayingEl = document.getElementById("nowPlaying");
-    let currentIndex = 0;
-
-    // Controlla se siamo su http/https (permette salto istantaneo via postMessage)
-    const isHttp = window.location.protocol.startsWith("http");
-
-    function sendYTCommand(func, args = []) {
-      iframe.contentWindow.postMessage(
-        JSON.stringify({ event: "command", func: func, args: args }),
-        "*"
-      );
-    }
-
-    function playTrack(idx, autoplay) {
-      if (idx < 0 || idx >= TRACKS.length) return;
-      currentIndex = idx;
-      items.forEach((el, i) => el.classList.toggle("active", i === idx));
-      const track = TRACKS[idx];
-      nowPlayingEl.textContent = `${String(idx + 1).padStart(2, "0")} — ${track.title}`;
-
-      if (isHttp && iframe.contentWindow) {
-        // Salto istantaneo senza ricaricare l'iframe (zero schermata nera)
-        sendYTCommand("seekTo", [track.seconds, true]);
-        if (autoplay) sendYTCommand("playVideo");
-      } else {
-        // Fallback se aperto in locale con file://
-        const params = new URLSearchParams({
-          start: String(track.seconds),
-          autoplay: autoplay ? "1" : "0",
-          rel: "0"
-        });
-        iframe.src = `https://www.youtube.com/embed/${VIDEO_ID}?${params.toString()}`;
-      }
-    }
-
-    items.forEach((el) => {
-      el.addEventListener("click", () => {
-        playTrack(Number(el.dataset.index), true);
-      });
-    });
-
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      playTrack(Math.max(0, currentIndex - 1), true);
-    });
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      playTrack(Math.min(TRACKS.length - 1, currentIndex + 1), true);
-    });
-  </script>
-</body>
-</html>
+            <li class="playlist-item" data-index="8"><span>09 Serendipità
