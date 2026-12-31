@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Un danno buono — Playlist</title>
+  <title>Un danno buono</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -120,6 +120,8 @@
       border-bottom: 1px solid #1a1a1a;
       cursor: pointer;
       display: flex;
+      justify-content: space-between;
+      align-items: baseline;
       gap: 12px;
       font-size: 13px;
       color: #a0a0a0;
@@ -135,22 +137,38 @@
       color: #0a0a0a;
       font-weight: 500;
     }
-    .index {
-      opacity: 0.5;
-      min-width: 24px;
+    .track-left {
+      display: flex;
+      gap: 10px;
+      min-width: 0;
     }
-    .playlist-item.active .index {
-      opacity: 0.7;
+    .index {
+      opacity: 0.55;
+      flex-shrink: 0;
+    }
+    .title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .time {
+      opacity: 0.55;
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+    .playlist-item.active .index,
+    .playlist-item.active .time {
+      opacity: 0.75;
     }
 
     .notes {
       max-width: 1320px;
-      margin: 36px auto 24px;
+      margin: 32px auto 24px;
       padding-top: 24px;
       border-top: 1px solid #262626;
     }
     .notes p {
-      max-width: 72ch;
+      width: 100%;
       font-size: 15px;
       line-height: 1.7;
       color: #b8b8b8;
@@ -170,6 +188,9 @@
       .sidebar {
         max-height: none;
       }
+      .playlist-item .title {
+        white-space: normal;
+      }
       .notes {
         margin: 28px auto 16px;
         padding-top: 20px;
@@ -187,9 +208,9 @@
         <div id="player"></div>
       </div>
       <div class="controls">
-        <button id="prevBtn">Prev</button>
-        <div class="now-playing" id="nowPlaying">Caricamento...</div>
-        <button id="nextBtn">Next</button>
+        <button id="prevBtn" type="button">Prev</button>
+        <div class="now-playing" id="nowPlaying">01 — Sorvolare l'abisso con delle splendide fragili ali</div>
+        <button id="nextBtn" type="button">Next</button>
       </div>
     </main>
 
@@ -199,7 +220,7 @@
 
     <aside class="sidebar">
       <div class="sidebar-header">
-        Tracklist (<span id="count">0</span>)
+        Tracklist (<span id="count">9</span>)
       </div>
       <ul class="playlist-items" id="playlistList"></ul>
     </aside>
@@ -210,69 +231,31 @@
   </section>
 
   <script>
-    const PLAYLIST_ID = "PLdxPI2WQa8C5Thzbj3BZX8IVjKDFEBU_f";
+    const VIDEO_ID = "ETn9_d3kn8k";
+    const TRACKS = [
+      { title: "Sorvolare l'abisso con delle splendide fragili ali", seconds: 0, label: "0:00" },
+      { title: "Un Milione di Fili Invisibili", seconds: 4 * 60 + 47, label: "04:47" },
+      { title: "Corpi", seconds: 11 * 60 + 37, label: "11:37" },
+      { title: "Nella vastità", seconds: 16 * 60 + 21, label: "16:21" },
+      { title: "The Barrier of Loneliness", seconds: 19 * 60 + 53, label: "19:53" },
+      { title: "Per non perdersi nel blu", seconds: 26 * 60 + 31, label: "26:31" },
+      { title: "Ti ho vista piangere", seconds: 32 * 60 + 8, label: "32:08" },
+      { title: "Our bodies, our souls", seconds: 35 * 60 + 57, label: "35:57" },
+      { title: "Serendipità (la terra sorge sulla luna)", seconds: 41 * 60 + 11, label: "41:11" }
+    ];
+
     let player;
-    let videoIds = [];
+    let currentIndex = 0;
+    let syncTimer = null;
 
     const tag = document.createElement("script");
     tag.src = "https://www.youtube.com/iframe_api";
     document.head.appendChild(tag);
 
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player("player", {
-        width: "100%",
-        height: "100%",
-        playerVars: {
-          listType: "playlist",
-          list: PLAYLIST_ID,
-          rel: 0
-        },
-        events: {
-          onReady: updatePlaylistUI,
-          onStateChange: updatePlaylistUI
-        }
-      });
-    }
-
-    function updatePlaylistUI() {
-      if (!player || typeof player.getPlaylist !== "function") return;
-      const list = player.getPlaylist();
-      const currentIndex = player.getPlaylistIndex();
-
-      if (list && list.length && list.length !== videoIds.length) {
-        videoIds = list;
-        document.getElementById("count").textContent = videoIds.length;
-        renderList();
-      }
-
-      const items = document.querySelectorAll(".playlist-item");
-      items.forEach((el, i) => el.classList.toggle("active", i === currentIndex));
-
-      const data = player.getVideoData ? player.getVideoData() : null;
-      const title = data && data.title ? data.title : `Video ${currentIndex + 1}`;
-      if (currentIndex >= 0) {
-        document.getElementById("nowPlaying").textContent = `${currentIndex + 1}/${videoIds.length} — ${title}`;
-      }
-    }
-
-    function renderList() {
+    function renderTracklist() {
       const container = document.getElementById("playlistList");
+      document.getElementById("count").textContent = TRACKS.length;
       container.innerHTML = "";
-      videoIds.forEach((id, idx) => {
-        const li = document.createElement("li");
-        li.className = "playlist-item";
-        li.innerHTML = `<span class="index">${String(idx + 1).padStart(2, "0")}</span><span>${id}</span>`;
-        li.addEventListener("click", () => player.playVideoAt(idx));
-        container.appendChild(li);
-      });
-    }
 
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      if (player) player.previousVideo();
-    });
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      if (player) player.nextVideo();
-    });
-  </script>
-</body>
-</html>
+      TRACKS.forEach((track, idx) => {
+        
