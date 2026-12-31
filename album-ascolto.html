@@ -7,54 +7,69 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      background: #ffffff;
-      color: #111111;
-      padding: 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #ededed;
+      padding: 16px;
+      line-height: 1.4;
     }
     .layout {
       display: grid;
-      grid-template-columns: 1fr 300px;
+      grid-template-columns: minmax(0, 1fr) 300px;
       gap: 24px;
       max-width: 1200px;
       margin: 0 auto;
       align-items: start;
     }
-    .player-wrap {
-      background: #000000;
-      aspect-ratio: 16 / 9;
+    .main-col {
+      min-width: 0;
       width: 100%;
     }
+    /* Fix responsive per iframe YouTube */
+    .player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+    }
+    .player-wrap iframe,
     #player {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
+      display: block;
     }
     .controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 12px;
-      border-bottom: 1px solid #111111;
-      padding-bottom: 12px;
-      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid #262626;
+      gap: 12px;
     }
     .controls button {
       background: transparent;
-      color: #111111;
-      border: 1px solid #111111;
-      padding: 6px 12px;
+      color: #ededed;
+      border: 1px solid #333333;
+      padding: 6px 14px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       font-family: inherit;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      flex-shrink: 0;
     }
     .controls button:hover {
-      background: #111111;
-      color: #ffffff;
+      background: #ededed;
+      color: #0a0a0a;
+      border-color: #ededed;
     }
     .now-playing {
       font-size: 13px;
-      color: #444444;
+      color: #999999;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -62,52 +77,68 @@
       text-align: center;
     }
     .sidebar {
-      border-top: 1px solid #111111;
+      border-top: 1px solid #262626;
       max-height: 75vh;
       display: flex;
       flex-direction: column;
+      width: 100%;
+      min-width: 0;
     }
     .sidebar-header {
-      padding: 10px 0;
-      border-bottom: 1px solid #111111;
-      font-size: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #262626;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #888888;
     }
     .playlist-items {
       overflow-y: auto;
       list-style: none;
     }
     .playlist-item {
-      padding: 8px 4px;
-      border-bottom: 1px solid #e5e5e5;
+      padding: 10px 6px;
+      border-bottom: 1px solid #1a1a1a;
       cursor: pointer;
       display: flex;
-      gap: 10px;
+      gap: 12px;
       font-size: 13px;
+      color: #a0a0a0;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      transition: color 0.15s, background 0.15s;
     }
     .playlist-item:hover {
-      background: #f5f5f5;
+      color: #ededed;
+      background: #141414;
     }
     .playlist-item.active {
-      background: #111111;
-      color: #ffffff;
+      background: #ededed;
+      color: #0a0a0a;
+      font-weight: 500;
     }
     .index {
-      opacity: 0.6;
+      opacity: 0.5;
       min-width: 24px;
     }
+    .playlist-item.active .index {
+      opacity: 0.7;
+    }
+
     @media (max-width: 850px) {
-      .layout { grid-template-columns: 1fr; }
-      .sidebar { max-height: 360px; }
+      body { padding: 12px; }
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+      .sidebar {
+        max-height: none;
+      }
     }
   </style>
 </head>
 <body>
   <div class="layout">
-    <div>
+    <main class="main-col">
       <div class="player-wrap">
         <div id="player"></div>
       </div>
@@ -116,7 +147,7 @@
         <div class="now-playing" id="nowPlaying">Caricamento...</div>
         <button id="nextBtn">Next</button>
       </div>
-    </div>
+    </main>
 
     <aside class="sidebar">
       <div class="sidebar-header">
