@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Playlist</title>
+  <title>Un danno buono — Playlist</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -16,14 +16,32 @@
     .layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 300px;
-      gap: 24px;
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "player cover"
+        "player tracklist";
+      gap: 20px 24px;
       max-width: 1200px;
       margin: 0 auto;
       align-items: start;
     }
     .main-col {
+      grid-area: player;
       min-width: 0;
       width: 100%;
+    }
+    .cover-wrap {
+      grid-area: cover;
+      width: 100%;
+      border: 1px solid #262626;
+      background: #111111;
+    }
+    .cover-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
     }
     /* Fix responsive per iframe YouTube */
     .player-wrap {
@@ -77,8 +95,9 @@
       text-align: center;
     }
     .sidebar {
+      grid-area: tracklist;
       border-top: 1px solid #262626;
-      max-height: 75vh;
+      max-height: 55vh;
       display: flex;
       flex-direction: column;
       width: 100%;
@@ -128,7 +147,12 @@
       body { padding: 12px; }
       .layout {
         grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+          "cover"
+          "player"
+          "tracklist";
+        gap: 16px;
       }
       .sidebar {
         max-height: none;
@@ -148,6 +172,10 @@
         <button id="nextBtn">Next</button>
       </div>
     </main>
+
+    <div class="cover-wrap">
+      <img src="copertina%20un%20danno%20buono.png" alt="Copertina Un danno buono" />
+    </div>
 
     <aside class="sidebar">
       <div class="sidebar-header">
