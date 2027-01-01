@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plumbus — Un Danno Buono</title>
+  <title>Plumbus - Un Danno Buono</title>
   <style>
+    /* Se hai il file del font nella stessa cartella dell'HTML, togli i commenti e controlla il nome del file:
+    @font-face {
+      font-family: 'Erika Pl';
+      src: url('ErikaPl.woff2') format('woff2'),
+           url('ErikaPl.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    */
+
     * {
       box-sizing: border-box;
     }
@@ -23,7 +33,26 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 56px;
+      gap: 48px;
+    }
+
+    /* Titoli in Erika Pl */
+    .erika-title {
+      font-family: 'Erika Pl', 'Georgia', serif;
+      font-weight: normal;
+      margin: 0;
+      color: #e5e5e5;
+      letter-spacing: 0.02em;
+    }
+
+    h1.erika-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+    }
+
+    h2.erika-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      margin-bottom: 16px;
     }
 
     /* Sezione superiore: Player + Testo */
@@ -102,6 +131,10 @@
 <body>
 
   <main class="container">
+    <header>
+      <h1 class="erika-title">Plumbus - Un Danno Buono</h1>
+    </header>
+
     <section class="album-top">
       <div class="player-container">
         <iframe
@@ -123,6 +156,7 @@
     </section>
 
     <section class="booklet-section">
+      <h2 class="erika-title">booklet</h2>
       <div class="canva-wrapper">
         <iframe
           loading="lazy"
