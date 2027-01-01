@@ -1,56 +1,145 @@
-<section class="album-showcase">
-  <div class="player-container">
-    <iframe
-      width="320"
-      height="480"
-      scrolling="no"
-      frameborder="no"
-      style="border: none; display: block;"
-      title="Plumbus - Un Danno Buono"
-      src="https://embed.fidbak.audio/card/0ad9f60e3dc9/9abe66b12eba">
-    </iframe>
-  </div>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plumbus — Un Danno Buono</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-  <div class="album-notes">
-    <p>
-      Inserisci qui il testo, le note di copertina o i crediti di <em>Un Danno Buono</em>.
-    </p>
-  </div>
-</section>
+    body {
+      background-color: #0e0e0e;
+      color: #e5e5e5;
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 48px 24px;
+      line-height: 1.7;
+    }
 
-<style>
-  body {
-    background-color: #0e0e0e;
-    color: #e5e5e5;
-    font-family: 'Georgia', serif; /* oppure il font che usi già */
-    margin: 0;
-    padding: 40px 20px;
-  }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
 
-  .album-showcase {
-    max-width: 320px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-  }
+    /* Sezione superiore: Player + Testo */
+    .album-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
 
-  .player-container {
-    width: 320px;
-    height: 480px;
-    overflow: hidden;
-  }
+    @media (min-width: 720px) {
+      .album-top {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 48px;
+      }
+    }
 
-  .album-notes {
-    width: 100%;
-    text-align: left;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: #b8b8b8;
-  }
+    .player-container {
+      width: 320px;
+      height: 480px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
 
-  .album-notes p {
-    margin: 0;
-  }
-</style>
+    .album-notes {
+      flex: 1;
+      font-size: 1rem;
+      color: #c8c8c8;
+      text-align: left;
+    }
+
+    .album-notes p {
+      margin: 0;
+    }
+
+    /* Sezione inferiore: Booklet Canva */
+    .booklet-section {
+      width: 100%;
+    }
+
+    .canva-wrapper {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 50%;
+      overflow: hidden;
+      background-color: #161616;
+    }
+
+    .canva-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .canva-credit {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #888;
+      text-decoration: none;
+    }
+
+    .canva-credit:hover {
+      color: #e5e5e5;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <section class="album-top">
+      <div class="player-container">
+        <iframe
+          width="320"
+          height="480"
+          scrolling="no"
+          frameborder="no"
+          style="border: none; display: block;"
+          title="Plumbus - Un Danno Buono"
+          src="https://embed.fidbak.audio/card/0ad9f60e3dc9/9abe66b12eba">
+        </iframe>
+      </div>
+
+      <div class="album-notes">
+        <p>
+          Un Danno Buono è il mio primo album e ho cercato di metterci dentro gli ultimi anni della mia vita. Per me la musica è qualcosa di inspiegabile, ma fondamentale. Ogni volta che provo a dargli una forma scritta mi inceppo, ma ci provo: per me un danno buono rappresenta emozioni intense, rappresenta i giorni belli, i giorni brutti, rappresenta confusione e voglia di tirare fuori le cose dalla mia testa. Il danno buono del titolo è qualcosa che io per primo ancora non capisco. Quando ci sentiamo dire che la sofferenza è necessaria per crescere, che il dolore è parte integrante della vita, e che addirittura non esiste arte senza di essi, un po' ci credo, un po' no. Alcuni danni sono soltanto danni. Poi, certo, possiamo tirarne fuori qualcosa, è nella nostra natura. Ma il danno buono forse è poco più di una storia che raccontiamo a noi stessi, e in fondo va anche bene così. Certo è che senza questo danno forse questo album non esisterebbe, o sarebbe completamente diverso. Quindi, eccolo qua.
+        </p>
+      </div>
+    </section>
+
+    <section class="booklet-section">
+      <div class="canva-wrapper">
+        <iframe
+          loading="lazy"
+          src="https://www.canva.com/design/DAG7sfVEQW4/zynDBXU1KYD3nevrXJ7xtQ/view?embed"
+          allowfullscreen="allowfullscreen"
+          allow="fullscreen">
+        </iframe>
+      </div>
+      <a
+        class="canva-credit"
+        href="https://www.canva.com/design/DAG7sfVEQW4/zynDBXU1KYD3nevrXJ7xtQ/view?utm_content=DAG7sfVEQW4&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+        target="_blank"
+        rel="noopener">
+        Booklet - Un Danno Buono — Fabio Mastrantuono
+      </a>
+    </section>
+  </main>
+
+</body>
+</html>
