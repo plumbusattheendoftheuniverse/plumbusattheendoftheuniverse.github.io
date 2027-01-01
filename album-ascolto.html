@@ -72,16 +72,10 @@
     }
 
     .player-container {
-      width: 100%;
-      max-width: 380px;
-      height: 420px;
+      width: 320px;
+      height: 480px;
       flex-shrink: 0;
-    }
-
-    .player-container iframe {
-      width: 100%;
-      height: 100%;
-      display: block;
+      overflow: hidden;
     }
 
     .album-notes {
@@ -144,11 +138,13 @@
     <section class="album-top">
       <div class="player-container">
         <iframe
-          src="https://samply.app/embed/HPaXpaF4Z9FwSppXJ8dM"
-          frameborder="0"
-          allowtransparency="true"
-          style="width: 100%; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.12)"
-          title="Plumbus - Un Danno Buono">
+          width="320"
+          height="480"
+          scrolling="no"
+          frameborder="no"
+          style="border: none; display: block;"
+          title="Plumbus - Un Danno Buono"
+          src="https://embed.fidbak.audio/card/0ad9f60e3dc9/9abe66b12eba">
         </iframe>
       </div>
 
